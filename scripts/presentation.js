@@ -28,6 +28,7 @@ const els = {
   screenAction: $("#screenAction"),
   listenBadge: $("#listenBadge"),
   soundNotice: $("#soundNotice"),
+  startHint: $("#startHint"),
   assistantSplashScene: $("#assistantSplashScene"),
   platformSplashScene: $("#platformSplashScene"),
   adminTextCard: $("#adminTextCard"),
@@ -59,7 +60,6 @@ const timeline = [
   }),
   scene(10, "إغلاق رسائل المساعد", () => {
     showAssistant("camera-close");
-    dismissAssistantPopups();
     silenceAssistantFrame();
   }),
   scene(22, "السؤال", () => {
@@ -69,7 +69,6 @@ const timeline = [
   scene(24, "فتح المساعد", () => {
     cleanStage();
     showAssistant();
-    dismissAssistantPopups();
     silenceAssistantFrame();
   }),
   scene(30, "حركة كاميرا داخل المساعد", () => {
@@ -82,12 +81,12 @@ const timeline = [
     showPersonas(false);
   }),
   scene(41, "المواطن", () => {
+    cleanStage();
     showPersonas(true);
   }),
   scene(46, "تحميل المساعد بالكامل", () => {
     cleanStage();
     showAssistant();
-    dismissAssistantPopups();
     silenceAssistantFrame();
     smoothAssistantScroll(620);
   }),
@@ -120,6 +119,10 @@ const timeline = [
   }),
   scene(93, "تنبيهات صحية", () => {
     showScreen(4);
+  }),
+  scene(97, "خدمات صحية", () => {
+    cleanStage();
+    showServiceRibbon();
   }),
   scene(104, "منصة الخدمات الصحية", () => {
     cleanStage();
@@ -186,7 +189,7 @@ function boot() {
   setTimeout(() => {
     els.splash.classList.add("is-hidden");
     els.deck.classList.remove("is-locked");
-    showSoundNotice(true, "ابدأ العرض من هنا مع فتح الصوت");
+    els.startHint.classList.add("active");
   }, 2200);
 
   els.startBtn.addEventListener("click", startPresentation);
@@ -229,6 +232,7 @@ function startPresentation() {
   pausedAt = 0;
   isPlaying = true;
   els.startBtn.classList.add("is-playing");
+  els.startHint.classList.remove("active");
   startedAt = performance.now();
   cleanStage();
   updateClock(0);
@@ -500,16 +504,6 @@ function assistantClickSpeak() {
   if (!doc) return;
   const speak = doc.querySelector(".speak-action");
   if (speak) speak.click();
-}
-
-function dismissAssistantPopups() {
-  const doc = getFrameDocument(els.assistantFrame);
-  if (!doc) return;
-  const labels = ["لاحقًا", "لا، شكرًا", "لا شكراً", "لا شكرا", "استمع", "اسمع", "سماع", "×"];
-  [...doc.querySelectorAll("button")].forEach(button => {
-    const text = button.textContent.trim();
-    if (labels.some(label => text.includes(label))) button.click();
-  });
 }
 
 function silenceAssistantFrame() {
