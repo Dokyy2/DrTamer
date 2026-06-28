@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b172a">
+  <meta name="description" content="عرض سينمائي تفاعلي لمنظومة الخدمات الرقمية بمكاتب الصحة">
+  <title>منظومة الخدمات الرقمية - عرض تقديمي</title>
+  <link rel="stylesheet" href="styles/presentation.css">
+</head>
+<body>
+  <div id="introSplash" class="intro-splash" aria-label="بداية العرض">
+    <div class="splash-orb"></div>
+    <img src="sites/assistant/assets/images/assistant-logo.png" alt="شعار المساعد الذكي">
+    <p>من حقك تعرف ومن واجبنا نساعدك</p>
+  </div>
+
+  <main id="deck" class="deck is-locked">
+    <div class="ambient-light light-a"></div>
+    <div class="ambient-light light-b"></div>
+
+    <section class="stage-shell" aria-label="عرض المنظومة الرقمية">
+      <div class="stage-top">
+        <div class="fixed-brand" aria-label="المساعد الذكي">
+          <img src="sites/assistant/assets/images/assistant-logo.png" alt="">
+          <span>المساعد الذكي</span>
+        </div>
+        <div class="top-actions" aria-label="تحكم العرض">
+          <div class="timecode" id="timecode">00:00</div>
+          <button id="startBtn" class="mini-control" type="button" aria-label="تشغيل العرض">▶</button>
+          <button id="pauseBtn" class="mini-control" type="button" aria-label="إيقاف مؤقت">Ⅱ</button>
+          <button id="replayBtn" class="mini-control" type="button" aria-label="إعادة العرض">↺</button>
+        </div>
+      </div>
+
+      <div id="cinemaStage" class="cinema-stage">
+        <div id="soundNotice" class="sound-notice" role="status">
+          <span>▶</span>
+          ابدأ العرض من هنا مع فتح الصوت
+        </div>
+
+        <div id="questionMark" class="question-mark" aria-hidden="true">؟</div>
+
+        <section id="personaScene" class="persona-scene" aria-label="الأطراف المستفيدة">
+          <article data-persona="citizen"><span>المواطن</span></article>
+          <article data-persona="employee"><span>الموظف</span></article>
+          <article data-persona="decision"><span>متخذ القرار</span></article>
+        </section>
+
+        <div id="cinemaCursor" class="cinema-cursor" aria-hidden="true"></div>
+        <div id="focusHalo" class="focus-halo" aria-hidden="true"></div>
+
+        <div id="serviceRibbon" class="service-ribbon" aria-hidden="true">
+          <span>المواليد</span>
+          <span>الوفيات</span>
+          <span>التطعيمات</span>
+          <span>الطوارئ</span>
+          <span>الإجازات</span>
+          <span>التنبيهات الصحية</span>
+        </div>
+
+        <section id="screensScene" class="screens-scene" aria-label="لقطات الخدمات">
+          <div class="screen-glow" aria-hidden="true"></div>
+          <button id="screenAction" class="screen-action" type="button">جرّب الخدمة</button>
+          <img id="screenImage" src="assets/image/01 تسجيل الميلاد.png" alt="لقطة من خدمات المساعد">
+          <div id="listenBadge" class="listen-badge" aria-hidden="true">
+            <span>🔊</span>
+            <b>يمكنك سماع الشرح</b>
+          </div>
+        </section>
+
+        <section id="assistantSplashScene" class="assistant-splash-scene" aria-label="افتتاح المساعد الذكي">
+          <div class="splash-orb"></div>
+          <img src="sites/assistant/assets/images/assistant-logo.png" alt="شعار المساعد الذكي">
+          <p>من حقك تعرف ومن واجبنا نساعدك</p>
+        </section>
+
+        <section id="platformSplashScene" class="platform-splash-scene" aria-label="افتتاح منصة الخدمات الصحية">
+          <div class="platform-orbit" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <img src="sites/platform/assets/images/waili-logo.png" alt="شعار منطقة الوايلي الطبية">
+          <p>منطقة الوايلي الطبية</p>
+        </section>
+
+        <article id="adminTextCard" class="admin-text-card">
+          <span>منصة المتابعة الإدارية</span>
+          <p id="adminText">أما المرحلة الثالثة... فهي منصة المتابعة الإدارية.</p>
+        </article>
+
+        <div id="assistantScene" class="site-card assistant-site">
+          <div class="device-bar">
+            <span></span><span></span><span></span>
+            <b>المساعد الذكي</b>
+          </div>
+          <iframe id="assistantFrame" title="المساعد الذكي" src="sites/assistant/index.html"></iframe>
+        </div>
+
+        <div id="platformScene" class="site-card platform-site">
+          <div class="device-bar">
+            <span></span><span></span><span></span>
+            <b>المنصة الرقمية للخدمات الصحية</b>
+          </div>
+          <iframe id="platformFrame" title="المنصة الرقمية للخدمات الصحية" src="sites/platform/index.html"></iframe>
+        </div>
+
+        <div id="adminScene" class="site-card admin-site">
+          <div class="device-bar">
+            <span></span><span></span><span></span>
+            <b>منصة المتابعة الإدارية</b>
+          </div>
+          <div class="admin-preview" id="adminPreview">
+            <div class="admin-hero">
+              <span>متابعة إدارية رقمية</span>
+              <h2>بيانات المكاتب والرعايات في مكان واحد</h2>
+              <p>تحويل المتابعات الشهرية إلى عرض منظم يساعد الإدارة على قراءة الصورة واتخاذ القرار أسرع.</p>
+            </div>
+            <div class="office-list">
+              <a class="office-card" href="https://sites.google.com/view/waily-health-control/eldemrdashinfo" target="_blank" rel="noopener noreferrer">
+                <i>🗂️</i><strong>مكتب صحة الدمرداش</strong><small>القوى البشرية • التقييم • الإحصائيات • التعليمات</small>
+              </a>
+              <a class="office-card" href="https://sites.google.com/view/waily-health-control/eldaherinfo" target="_blank" rel="noopener noreferrer">
+                <i>🗂️</i><strong>مكتب صحة الظاهر</strong><small>القوى البشرية • التقييم • الإحصائيات • التعليمات</small>
+              </a>
+              <a class="office-card" href="https://sites.google.com/view/waily-health-control/elabassyainfo" target="_blank" rel="noopener noreferrer">
+                <i>🗂️</i><strong>مكتب صحة العباسية</strong><small>القوى البشرية • التقييم • الإحصائيات • التعليمات</small>
+              </a>
+              <a class="office-card" href="https://drive.google.com/uc?export=view&id=1pYuaa2SClwqVTgEXNSMs3VawQkKJGtcb" target="_blank" rel="noopener noreferrer">
+                <i>🗂️</i><strong>رعاية طفل العباسية</strong><small>القوى البشرية • التقييم • الإحصائيات • التعليمات</small>
+              </a>
+              <a class="office-card" href="https://drive.google.com/uc?export=view&id=1pYuaa2SClwqVTgEXNSMs3VawQkKJGtcb" target="_blank" rel="noopener noreferrer">
+                <i>🗂️</i><strong>رعاية طفل الظاهر</strong><small>القوى البشرية • التقييم • الإحصائيات • التعليمات</small>
+              </a>
+              <a class="office-card" href="https://drive.google.com/uc?export=view&id=1pYuaa2SClwqVTgEXNSMs3VawQkKJGtcb" target="_blank" rel="noopener noreferrer">
+                <i>🗂️</i><strong>عيادة الجلدية</strong><small>القوى البشرية • التقييم • الإحصائيات • التعليمات</small>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <section id="finalScene" class="final-scene">
+          <div class="final-copy">
+            <h2>ثلاث منصات... منظومة واحدة</h2>
+            <p>تبدأ بخدمة المواطن، وتعتمد على معلومة دقيقة، وتدعم الإدارة في اتخاذ القرار.</p>
+          </div>
+          <div class="final-right">
+            <strong>من حقكم تعرفوا...<br>ومن واجبنا نساعد.</strong>
+            <span>شكراً جداً على وقت حضرتك يا دكتور تامر</span>
+          </div>
+          <div class="final-left">
+            <span>حقوق الملكية - منطقة الوايلى الطبية</span>
+            <span>Design & Development</span>
+            <b>Bassem Ashraf</b>
+          </div>
+          <div class="final-grid">
+            <button data-open-url="https://dokyy2.github.io/smart-assistant/">المساعد الذكي</button>
+            <button data-open-url="https://dokyy2.github.io/waili-health-platform/">المنصة الرقمية</button>
+            <button data-open-url="https://sites.google.com/view/waily-health-control">المتابعة الإدارية</button>
+          </div>
+          <p class="final-hint">بعد انتهاء العرض اضغط على أي منصة وجربها بنفسك.</p>
+        </section>
+      </div>
+
+      <div class="subtitle-panel">
+        <p id="subtitleText">جاهز للتشغيل. سيتم التحكم في المنصات الحقيقية داخل العرض.</p>
+      </div>
+    </section>
+
+    <audio id="voiceOver" preload="auto" src="assets/audio/voice-over.mp3"></audio>
+  </main>
+
+  <script src="scripts/presentation.js"></script>
+</body>
+</html>
